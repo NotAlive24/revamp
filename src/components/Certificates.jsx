@@ -50,7 +50,7 @@ export default function Certificates() {
   return (
     <div id="certificates" className="certificates">
       <div>
-        <h2>Certificates</h2>
+        <h2>Certifications & CTF Badges</h2>
         <p>Some certifications and achievements I have earned.</p>
       </div>
 

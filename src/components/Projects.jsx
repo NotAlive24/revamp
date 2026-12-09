@@ -3,7 +3,7 @@ import { useReveal } from "../hooks/useReveal.js";
 const projects = [
   {
     title: "clef",
-    description: "A locally-hosted, military-grade cryptographic password manager built entirely in C++",
+    description: "A local CLI/desktop password manager written in C++ using Argon2id key derivation and AES-256-GCM authenticated encryption.",
     url: "https://github.com/NotAlive24/clef",
     tags: ["Open Source", "Security"],
   },
