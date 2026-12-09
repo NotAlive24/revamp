@@ -1,4 +1,7 @@
+// Eager raw imports make the article text available to the static renderer.
+// The write-up collection is small enough to keep this data in the client bundle.
 const markdownFiles = import.meta.glob("../writeups/**/*.md", {
+  eager: true,
   query: "?raw",
   import: "default",
 });
@@ -29,7 +32,7 @@ export const writeups = Object.entries(markdownFiles)
 
     return {
       path,
-      loader,
+      content: loader,
       title: cleanTitle(fileName),
       collection,
       section,

@@ -1,4 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+
+// useLayoutEffect is browser-only; useEffect keeps server rendering warning-free.
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { Helmet } from "react-helmet-async";
 import ReactMarkdown from "react-markdown";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -105,13 +108,12 @@ function ReadingProgressBar({ articleRef }) {
 export default function WriteupPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [markdown, setMarkdown] = useState("");
-  const [status, setStatus] = useState("loading"); // "loading" | "ready" | "error"
   const [copied, setCopied] = useState(false);
   const articleRef = useRef(null);
 
   const index = writeups.findIndex((w) => w.slug === slug);
   const writeup = index >= 0 ? writeups[index] : null;
+  const markdown = writeup?.content ? fixObsidianMarkdown(writeup.content) : "";
 
   const previousWriteup = index > 0 ? writeups[index - 1] : null;
   const nextWriteup =
@@ -129,42 +131,13 @@ export default function WriteupPage() {
       .slice(0, 3);
   }, [writeup]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [writeup]);
 
   useEffect(() => {
-    if (!writeup) {
-      setStatus("error");
-      return;
-    }
-
-    let cancelled = false;
-    setStatus("loading");
     setCopied(false);
-
-    writeup
-      .loader()
-      .then((content) => {
-        if (cancelled) return;
-        setMarkdown(fixObsidianMarkdown(content));
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (!cancelled) setStatus("error");
-      });
-
-    return () => {
-      cancelled = true;
-    };
   }, [writeup]);
-
-  // Prefetch the next writeup's markdown once the current one is ready.
-  useEffect(() => {
-    if (status === "ready" && nextWriteup) {
-      nextWriteup.loader().catch(() => {});
-    }
-  }, [status, nextWriteup]);
 
   // Keyboard prev/next — Left/Right arrows or [ / ].
   useEffect(() => {
@@ -264,9 +237,7 @@ export default function WriteupPage() {
         </script>
       </Helmet>
 
-      {status === "ready" && (
-        <ReadingProgressBar key={writeup.slug} articleRef={articleRef} />
-      )}
+      {markdown && <ReadingProgressBar key={writeup.slug} articleRef={articleRef} />}
 
       <div className="writeup-page">
         <div className={toc.length > 1 ? "writeup-layout" : ""}>
@@ -315,11 +286,7 @@ export default function WriteupPage() {
 
             <div className="writeup-reader-title">{writeup.title}</div>
 
-            {status === "loading" && <p>Loading…</p>}
-            {status === "error" && <p>Couldn't load this write-up.</p>}
-
-            {status === "ready" && (
-              <ReactMarkdown
+            <ReactMarkdown
                 remarkPlugins={[remarkGfm, remarkBreaks]}
                 components={{
                   h2({ children }) {
@@ -349,10 +316,9 @@ export default function WriteupPage() {
                     );
                   },
                 }}
-              >
-                {markdown}
-              </ReactMarkdown>
-            )}
+            >
+              {markdown}
+            </ReactMarkdown>
 
             <div className="writeup-reader-nav">
               <button

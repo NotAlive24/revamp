@@ -1,31 +1,29 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <title>Redirecting…</title>
-    <script type="text/javascript">
-      var pathSegmentsToKeep = 0;
-      var l = window.location;
-      l.replace(
-        l.protocol +
-          "//" +
-          l.hostname +
-          (l.port ? ":" + l.port : "") +
-          l.pathname
-            .split("/")
-            .slice(0, 1 + pathSegmentsToKeep)
-            .join("/") +
-          "/?/" +
-          l.pathname
-            .slice(1)
-            .split("/")
-            .slice(pathSegmentsToKeep)
-            .join("/")
-            .replace(/&/g, "~and~") +
-          (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
-          l.hash
-      );
-    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="robots" content="noindex" />
+    <title>404 — Page not found | NotAlive</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #0a0a0a; color: #f5f5f5; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+      main { width: min(100%, 620px); }
+      .eyebrow { color: #8b8b8b; font: 600 12px/1.5 ui-monospace, monospace; letter-spacing: .18em; }
+      h1 { margin: 18px 0 12px; font-size: clamp(42px, 8vw, 72px); letter-spacing: -.06em; }
+      p { color: #a3a3a3; line-height: 1.7; }
+      a { display: inline-flex; margin-top: 18px; padding: 12px 16px; border: 1px solid #353535; border-radius: 8px; color: #f5f5f5; text-decoration: none; }
+      a:hover { border-color: #888; background: #171717; }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <div class="eyebrow">NOTALIVE / 404</div>
+      <h1>Page not found.</h1>
+      <p>The page you are looking for does not exist or may have moved.</p>
+      <a href="/">Return to homepage</a>
+    </main>
+  </body>
 </html>
