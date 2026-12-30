@@ -7,6 +7,12 @@ const projects = [
     url: "https://github.com/NotAlive24/clef",
     tags: ["Open Source", "Security"],
   },
+  {
+    title: "task",
+    description: "A fully-customizable, offline-first task planner that installs on phone or desktop. No accounts, no tracking, and your data stays in your browser.",
+    url: "https://github.com/NotAlive24/task",
+    tags: ["Open Source", "Productivity"],
+  },
 ];
 
 function ProjectCard({ project }) {
